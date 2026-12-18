@@ -38,6 +38,19 @@ const schemeLookupFields = [
   'estimatedAnnualValueINR',
   'coverage',
 ];
+const schemeCatalogFields = [
+  'id',
+  'name',
+  'benefit',
+  'urgency',
+  'winterRelevance',
+  'rules',
+  'documents',
+  'whereToApply',
+  'source_url',
+  'last_verified',
+  'coverage',
+];
 
 class ApiError extends Error {
   constructor(statusCode, message) {
@@ -119,6 +132,19 @@ function selectSchemeFields(scheme) {
 
 function selectSchemeLookupFields(scheme) {
   return Object.fromEntries(schemeLookupFields.map((field) => [field, scheme[field]]));
+}
+
+function selectSchemeCatalogFields(scheme) {
+  return {
+    ...Object.fromEntries(schemeCatalogFields.map((field) => [field, scheme[field]])),
+    rules: scheme.rules.map((rule) => ({
+      field: rule.field,
+      op: rule.op,
+      value: rule.value,
+      label: rule.label,
+      fixable: rule.fixable,
+    })),
+  };
 }
 
 function buildEvaluation(profile) {
@@ -255,8 +281,10 @@ async function handleAction(body) {
           .map(selectSchemeLookupFields),
       };
     }
+    case 'catalog':
+      return { schemes: schemes.map(selectSchemeCatalogFields) };
     default:
-      throw new ApiError(400, 'Choose one of these actions: extract, evaluate, explain, speak, or schemes.');
+      throw new ApiError(400, 'Choose one of these actions: extract, evaluate, explain, speak, schemes, or catalog.');
   }
 }
 

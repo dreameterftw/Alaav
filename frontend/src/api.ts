@@ -1,10 +1,12 @@
 import {
+  isCatalogResponse,
   isEvaluateResponse,
   isExplainResponse,
   isExtractResponse,
   isSchemesResponse,
   isSpeakResponse,
   type EvaluateResponse,
+  type CatalogResponse,
   type ExtractResponse,
   type ExplainResponse,
   type EligibilityStatus,
@@ -12,6 +14,7 @@ import {
   type Profile,
   type Scheme,
   type SchemeLookupRecord,
+  type SchemeCatalogRecord,
   type SchemeRule,
   type SpeakResponse,
 } from './types'
@@ -140,6 +143,8 @@ const MOCK_SCHEMES: Scheme[] = [
     estimatedAnnualValueINR: 0,
   },
 ]
+
+let catalogPromise: Promise<CatalogResponse> | null = null
 
 function whitelistProfile(profile: Profile): Profile {
   return {
@@ -364,6 +369,40 @@ function publicScheme(scheme: Scheme): SchemeLookupRecord {
     last_verified: scheme.last_verified,
     estimatedAnnualValueINR: scheme.estimatedAnnualValueINR,
     coverage: scheme.coverage,
+  }
+}
+
+function publicCatalogScheme(scheme: Scheme): SchemeCatalogRecord {
+  return {
+    id: scheme.id,
+    name: scheme.name,
+    benefit: scheme.benefit,
+    urgency: scheme.urgency,
+    winterRelevance: scheme.winterRelevance,
+    rules: scheme.rules,
+    documents: scheme.documents,
+    whereToApply: scheme.whereToApply,
+    source_url: scheme.source_url,
+    last_verified: scheme.last_verified,
+    coverage: scheme.coverage,
+  }
+}
+
+export async function catalog(): Promise<CatalogResponse> {
+  if (catalogPromise) return catalogPromise
+  if (USE_MOCK) {
+    catalogPromise = Promise.resolve({
+      schemes: MOCK_SCHEMES.map(publicCatalogScheme),
+    })
+    return catalogPromise
+  }
+
+  catalogPromise = call({ action: 'catalog' }, isCatalogResponse)
+  try {
+    return await catalogPromise
+  } catch (error) {
+    catalogPromise = null
+    throw error
   }
 }
 

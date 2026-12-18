@@ -4,10 +4,10 @@
 
 Please have a Hindi speaker review all Hindi interface text in `hi.json`, especially:
 
-- `brand.*` and `home.*`: the Alaav brand line, home-page headline, and benefits wording.
+- `brand.*` and `home.*`: the Alaav brand line, home-page headline, benefits wording, cold-weather banner, city names, weather attribution, and all 14 daily warmth tips.
 - `privacy.*`: the promises, privacy explanation, and disclaimer.
 - `a11y.*`: accessibility controls, including contrast, text-size, and storage notices.
-- `nav.*`, `pages.*`, and `errors.*`: navigation, placeholder pages, and error messages.
+- `nav.*`, `pages.*`, `errors.*`, `how.*`, and `offline.*`: navigation, placeholder pages, How We Decide search and rules language, offline notice, and error messages.
 - `intake.*`, `states.*`, `results.*`, `scheme.*`, `audio.*`, `plan.*`, `kit.*`, and `circle.*`: questions, state names, eligibility wording, scheme details, plan progress, printable-kit instructions, and sharing guidance.
 - All wording that distinguishes a possible match from official approval.
 

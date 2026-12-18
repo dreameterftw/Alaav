@@ -1,4 +1,4 @@
-import { Component, type ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import {
   BrowserRouter,
   Link,
@@ -15,6 +15,8 @@ import PlanPage from './pages/PlanPage'
 import ResultsPage from './pages/ResultsPage'
 import SchemePage from './pages/SchemePage'
 import StartPage from './pages/StartPage'
+import HowWeDecidePage from './pages/HowWeDecidePage'
+import HomeUpdates from './features/HomeUpdates'
 import './App.css'
 import './Flow.css'
 
@@ -48,13 +50,7 @@ function HomePage() {
         <p className="hero-note">{t('home.freeNote')}</p>
       </section>
 
-      <section className="cold-wave-card" aria-labelledby="cold-wave-title">
-        <span className="cold-wave-mark" aria-hidden="true">✦</span>
-        <div>
-          <h2 id="cold-wave-title">{t('home.coldWaveTitle')}</h2>
-          <p>{t('home.coldWaveBody')}</p>
-        </div>
-      </section>
+      <HomeUpdates />
 
       <section className="how-it-works" aria-labelledby="how-it-works-title">
         <p className="eyebrow">{t('home.stepsEyebrow')}</p>
@@ -102,6 +98,25 @@ function PrivacyPage() {
   )
 }
 
+function OfflineNotice() {
+  const t = useT()
+  const [online, setOnline] = useState(() => window.navigator.onLine)
+
+  useEffect(() => {
+    const update = () => setOnline(window.navigator.onLine)
+    window.addEventListener('online', update)
+    window.addEventListener('offline', update)
+    return () => {
+      window.removeEventListener('online', update)
+      window.removeEventListener('offline', update)
+    }
+  }, [])
+
+  return online ? null : (
+    <p className="offline-banner banner" role="status">{t('offline.message')}</p>
+  )
+}
+
 class ErrorBoundary extends Component<
   { children: ReactNode; fallbackMessage: string },
   { hasError: boolean }
@@ -125,7 +140,6 @@ function BottomNavigation() {
   const links = [
     { to: '/', label: t('nav.home'), end: true },
     { to: '/plan', label: t('nav.myPlan'), end: false },
-    { to: '/near-me', label: t('nav.nearMe'), end: false },
     { to: '/privacy', label: t('nav.privacy'), end: false },
   ]
 
@@ -217,6 +231,7 @@ function AppLayout() {
       {!storageAvailable && (
         <p className="storage-notice" role="status">{t('a11y.storageUnavailable')}</p>
       )}
+      <OfflineNotice />
 
       <main className="main-content" id="main-content" tabIndex={-1}>
         <ErrorBoundary fallbackMessage={t('errors.app')}>
@@ -230,12 +245,17 @@ function AppLayout() {
             <Route path="/kit" element={<KitPage />} />
             <Route path="/circle" element={<CirclePage />} />
             <Route path="/near-me" element={<PlaceholderPage title={t('pages.nearMe')} />} />
-            <Route path="/how-we-decide" element={<PlaceholderPage title={t('pages.howWeDecide')} />} />
+            <Route path="/how-we-decide" element={<HowWeDecidePage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </ErrorBoundary>
       </main>
+
+      <footer className="site-footer">
+        <span>{t('home.weatherAttribution')}</span>
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+      </footer>
 
       <BottomNavigation />
     </div>

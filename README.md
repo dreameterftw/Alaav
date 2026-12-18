@@ -35,7 +35,7 @@ The root `template.yaml` deploys a public Lambda Function URL with the `nodejs22
 Before deploying, complete the AWS console checks above and note:
 
 - The exact Bedrock model or inference-profile ID and Bedrock region.
-- The Polly neural `VoiceId` available in your Lambda region.
+- The Polly neural `VoiceId` available in the `PollyRegion` you select (leave `PollyRegion` empty to use `BedrockRegion`).
 - The exact Bedrock resource ARN or ARNs this model needs. For cross-region inference profiles, include the profile and every underlying foundation-model ARN required by AWS IAM. Do not replace these with `*`; use AccessDenied's resource ARNs to refine the list.
 
 Build and deploy from the repository root:
@@ -45,8 +45,8 @@ sam build
 sam deploy --guided
 ```
 
-Provide the values for `ModelId`, `BedrockRegion`, `VoiceId`, and comma-separated `BedrockResourceArns` when prompted. Keep AWS credentials outside the repository. `samconfig.toml` contains deployment defaults only; do not commit credential files or secrets.
+Provide the values for `ModelId`, `BedrockRegion`, `PollyRegion` (optional), `VoiceId`, and comma-separated `BedrockResourceArns` when prompted. Keep AWS credentials outside the repository. `samconfig.toml` contains deployment defaults only; do not commit credential files or secrets.
 
 For a local no-AWS evaluation check, run `npm run local` from `backend`. The Function URL's current CORS origin is `*` for development; tighten it to the deployed frontend origin before public use.
 
-The frontend includes the guided intake, results, and scheme-detail flow, plus My Plan, a print-ready Winter Kit, and read-only Winter Circle links. Plan progress is saved locally; Circle links encode only scheme IDs and statuses. In mock mode, scheme lookup uses canned demo data and speech playback reports that it needs the deployed API. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.
+The frontend includes the guided intake, results, scheme details, My Plan, a print-ready Winter Kit, and read-only Winter Circle links. It also provides a local cold-weather heuristic, daily warmth tips, and a public How We Decide catalog. Plan progress is saved locally; Circle links encode only scheme IDs and statuses. The PWA caches the static app shell only, not profile-bearing API requests or third-party weather responses. In mock mode, scheme lookup uses canned demo data and speech playback reports that it needs the deployed API. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.

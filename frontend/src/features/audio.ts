@@ -37,6 +37,7 @@ export async function playSpeech(
   const requestId = playbackId
   const response = await speak(text.slice(0, 300), language)
   if (requestId !== playbackId) return false
+  if ('error' in response) throw new Error('Audio playback is unavailable.')
   if (!response.audioBase64) throw new Error('Audio response was empty.')
 
   const audio = new Audio(`data:${response.mime};base64,${response.audioBase64}`)

@@ -9,9 +9,13 @@ Parameters:
   BedrockRegion:
     Type: String
     Description: AWS region that serves the selected Bedrock model or inference profile.
+  PollyRegion:
+    Type: String
+    Default: ''
+    Description: AWS region with the selected Polly voice; defaults to the Bedrock region when empty.
   VoiceId:
     Type: String
-    Description: Polly neural voice ID available in the function region.
+    Description: Polly neural voice ID available in the Polly region.
   BedrockResourceArns:
     Type: CommaDelimitedList
     Description: Exact Bedrock inference-profile and model resource ARNs required by this model.
@@ -29,6 +33,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           BEDROCK_REGION: !Ref BedrockRegion
+          POLLY_REGION: !Ref PollyRegion
           VOICE_ID: !Ref VoiceId
       Policies:
         - Statement:

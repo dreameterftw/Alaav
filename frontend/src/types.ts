@@ -108,8 +108,27 @@ export interface SchemeLookupRecord {
   coverage: Scheme['coverage']
 }
 
+export type SchemeCatalogRecord = Pick<
+  Scheme,
+  | 'id'
+  | 'name'
+  | 'benefit'
+  | 'urgency'
+  | 'winterRelevance'
+  | 'rules'
+  | 'documents'
+  | 'whereToApply'
+  | 'source_url'
+  | 'last_verified'
+  | 'coverage'
+>
+
 export interface SchemesResponse {
   schemes: SchemeLookupRecord[]
+}
+
+export interface CatalogResponse {
+  schemes: SchemeCatalogRecord[]
 }
 
 export interface ExtractResponse {
@@ -120,10 +139,9 @@ export interface ExplainResponse {
   explanation: string
 }
 
-export interface SpeakResponse {
-  audioBase64: string
-  mime: 'audio/mpeg'
-}
+export type SpeakResponse =
+  | { audioBase64: string; mime: 'audio/mpeg' }
+  | { error: 'audio_unavailable' }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -216,10 +234,37 @@ function isSchemeLookupRecord(value: unknown): value is SchemeLookupRecord {
     validCoverage
 }
 
+function isSchemeCatalogRecord(value: unknown): value is SchemeCatalogRecord {
+  if (!isRecord(value) || !isRecord(value.coverage)) return false
+  const validCoverage = value.coverage.level === 'national' ||
+    (value.coverage.level === 'state' &&
+      Array.isArray(value.coverage.states) &&
+      value.coverage.states.every((state) => typeof state === 'string'))
+  return typeof value.id === 'string' &&
+    isLocalizedText(value.name) &&
+    isLocalizedText(value.benefit) &&
+    ['week', 'month', 'later'].includes(String(value.urgency)) &&
+    ['high', 'medium', 'low'].includes(String(value.winterRelevance)) &&
+    Array.isArray(value.rules) &&
+    value.rules.every(isSchemeRule) &&
+    Array.isArray(value.documents) &&
+    value.documents.every(isLocalizedText) &&
+    isLocalizedText(value.whereToApply) &&
+    typeof value.source_url === 'string' &&
+    typeof value.last_verified === 'string' &&
+    validCoverage
+}
+
 export function isSchemesResponse(value: unknown): value is SchemesResponse {
   return isRecord(value) &&
     Array.isArray(value.schemes) &&
     value.schemes.every(isSchemeLookupRecord)
+}
+
+export function isCatalogResponse(value: unknown): value is CatalogResponse {
+  return isRecord(value) &&
+    Array.isArray(value.schemes) &&
+    value.schemes.every(isSchemeCatalogRecord)
 }
 
 function isEligibilityResult(value: unknown): value is EligibilityResult {
@@ -261,6 +306,6 @@ export function isExplainResponse(value: unknown): value is ExplainResponse {
 
 export function isSpeakResponse(value: unknown): value is SpeakResponse {
   return isRecord(value) &&
-    typeof value.audioBase64 === 'string' &&
-    value.mime === 'audio/mpeg'
+    ((typeof value.audioBase64 === 'string' && value.mime === 'audio/mpeg') ||
+      value.error === 'audio_unavailable')
 }

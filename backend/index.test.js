@@ -187,6 +187,40 @@ test('schemes action rejects invalid ID lists', async (t) => {
   }
 });
 
+test('catalog action returns only the public catalog fields and rules', async () => {
+  const result = await handler(post({ action: 'catalog' }));
+  const body = JSON.parse(result.body);
+
+  assert.equal(result.statusCode, 200);
+  assert.ok(body.schemes.length > 0);
+  assert.deepEqual(Object.keys(body.schemes[0]).sort(), [
+    'benefit',
+    'coverage',
+    'documents',
+    'id',
+    'last_verified',
+    'name',
+    'rules',
+    'source_url',
+    'urgency',
+    'whereToApply',
+    'winterRelevance',
+  ].sort());
+  assert.equal(body.schemes.some((scheme) => 'verified' in scheme), false);
+  assert.equal(body.schemes.some((scheme) => 'estimatedAnnualValueINR' in scheme), false);
+  assert.equal(Object.hasOwn(body, 'profile'), false);
+  assert.ok(body.schemes.every((scheme) =>
+    scheme.rules.every((rule) =>
+      Object.keys(rule).sort().join(',') === 'field,fixable,label,op,value' &&
+      typeof rule.field === 'string' &&
+      typeof rule.op === 'string' &&
+      typeof rule.fixable === 'boolean' &&
+      typeof rule.label.en === 'string' &&
+      typeof rule.label.hi === 'string'
+    )
+  ));
+});
+
 test('parseJson accepts fenced JSON and safely rejects invalid responses', () => {
   assert.deepEqual(parseJson('```json\n{"age": 70}\n```'), { age: 70 });
   assert.deepEqual(parseJson('not json'), {});
