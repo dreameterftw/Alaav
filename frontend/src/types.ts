@@ -86,8 +86,30 @@ export interface EvaluateResponse {
 
 export interface PlanEntry {
   schemeId: string
-  status: 'to_do'
+  status: PlanStatus
   savedAt: string
+  docsDone?: number[]
+  deadline?: string
+}
+
+export type PlanStatus = 'to_do' | 'documents_ready' | 'applied' | 'received'
+
+export interface SchemeLookupRecord {
+  id: string
+  name: LocalizedText
+  benefit: LocalizedText
+  urgency: 'week' | 'month' | 'later'
+  winterRelevance: 'high' | 'medium' | 'low'
+  documents: LocalizedText[]
+  whereToApply: LocalizedText
+  source_url: string
+  last_verified: string
+  estimatedAnnualValueINR: number
+  coverage: Scheme['coverage']
+}
+
+export interface SchemesResponse {
+  schemes: SchemeLookupRecord[]
 }
 
 export interface ExtractResponse {
@@ -172,6 +194,32 @@ function isScheme(value: unknown): value is Scheme {
     typeof value.source_url === 'string' &&
     typeof value.last_verified === 'string' &&
     typeof value.estimatedAnnualValueINR === 'number'
+}
+
+function isSchemeLookupRecord(value: unknown): value is SchemeLookupRecord {
+  if (!isRecord(value) || !isRecord(value.coverage)) return false
+  const validCoverage = value.coverage.level === 'national' ||
+    (value.coverage.level === 'state' &&
+      Array.isArray(value.coverage.states) &&
+      value.coverage.states.every((state) => typeof state === 'string'))
+  return typeof value.id === 'string' &&
+    isLocalizedText(value.name) &&
+    isLocalizedText(value.benefit) &&
+    ['week', 'month', 'later'].includes(String(value.urgency)) &&
+    ['high', 'medium', 'low'].includes(String(value.winterRelevance)) &&
+    Array.isArray(value.documents) &&
+    value.documents.every(isLocalizedText) &&
+    isLocalizedText(value.whereToApply) &&
+    typeof value.source_url === 'string' &&
+    typeof value.last_verified === 'string' &&
+    typeof value.estimatedAnnualValueINR === 'number' &&
+    validCoverage
+}
+
+export function isSchemesResponse(value: unknown): value is SchemesResponse {
+  return isRecord(value) &&
+    Array.isArray(value.schemes) &&
+    value.schemes.every(isSchemeLookupRecord)
 }
 
 function isEligibilityResult(value: unknown): value is EligibilityResult {

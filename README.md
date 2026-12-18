@@ -49,4 +49,4 @@ Provide the values for `ModelId`, `BedrockRegion`, `VoiceId`, and comma-separate
 
 For a local no-AWS evaluation check, run `npm run local` from `backend`. The Function URL's current CORS origin is `*` for development; tighten it to the deployed frontend origin before public use.
 
-The frontend includes the guided intake, results, and scheme-detail flow. In mock mode, extraction and evaluation use canned demo data; speech playback reports that it needs the deployed API. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.
+The frontend includes the guided intake, results, and scheme-detail flow, plus My Plan, a print-ready Winter Kit, and read-only Winter Circle links. Plan progress is saved locally; Circle links encode only scheme IDs and statuses. In mock mode, scheme lookup uses canned demo data and speech playback reports that it needs the deployed API. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.

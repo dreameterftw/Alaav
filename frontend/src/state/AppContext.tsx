@@ -7,7 +7,14 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { isEvaluateResponse, type EvaluateResponse, type Language, type PlanEntry, type Profile } from '../types'
+import {
+  isEvaluateResponse,
+  type EvaluateResponse,
+  type Language,
+  type PlanEntry,
+  type PlanStatus,
+  type Profile,
+} from '../types'
 
 const STORAGE_KEY = 'alaav:v1'
 const EMPTY_PROFILE: Profile = {
@@ -64,6 +71,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
+function isPlanStatus(value: unknown): value is PlanStatus {
+  return value === 'to_do' ||
+    value === 'documents_ready' ||
+    value === 'applied' ||
+    value === 'received'
+}
+
 function sanitizeProfile(value: unknown): Profile | null {
   if (!isRecord(value)) return null
   const numberInRange = (field: unknown, min: number, max: number) =>
@@ -111,17 +125,30 @@ function sanitizePlan(value: unknown): PlanEntry[] {
     if (
       !isRecord(entry) ||
       typeof entry.schemeId !== 'string' ||
-      !/^[a-z0-9-]{1,100}$/.test(entry.schemeId) ||
-      entry.status !== 'to_do' ||
+      !/^[a-z0-9-]{1,80}$/.test(entry.schemeId) ||
+      !isPlanStatus(entry.status) ||
       typeof entry.savedAt !== 'string' ||
       !Number.isFinite(Date.parse(entry.savedAt))
     ) {
       return []
     }
+    const docsDone = Array.isArray(entry.docsDone)
+      ? [...new Set(entry.docsDone.filter(
+        (index): index is number => Number.isInteger(index) && index >= 0 && index < 1000
+      ))]
+      : undefined
+    const deadline = typeof entry.deadline === 'string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(entry.deadline) &&
+      Number.isFinite(Date.parse(`${entry.deadline}T00:00:00.000Z`)) &&
+      new Date(`${entry.deadline}T00:00:00.000Z`).toISOString().slice(0, 10) === entry.deadline
+      ? entry.deadline
+      : undefined
     return [{
       schemeId: entry.schemeId,
-      status: 'to_do',
+      status: entry.status,
       savedAt: entry.savedAt,
+      ...(docsDone === undefined ? {} : { docsDone }),
+      ...(deadline === undefined ? {} : { deadline }),
     }]
   })
 }

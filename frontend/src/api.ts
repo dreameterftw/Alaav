@@ -2,6 +2,7 @@ import {
   isEvaluateResponse,
   isExplainResponse,
   isExtractResponse,
+  isSchemesResponse,
   isSpeakResponse,
   type EvaluateResponse,
   type ExtractResponse,
@@ -10,6 +11,7 @@ import {
   type Language,
   type Profile,
   type Scheme,
+  type SchemeLookupRecord,
   type SchemeRule,
   type SpeakResponse,
 } from './types'
@@ -347,4 +349,46 @@ export async function speak(text: string, lang: Language): Promise<SpeakResponse
     throw new Error('Audio playback is unavailable in mock mode. Connect the API to use speech.')
   }
   return call({ action: 'speak', text, lang }, isSpeakResponse)
+}
+
+function publicScheme(scheme: Scheme): SchemeLookupRecord {
+  return {
+    id: scheme.id,
+    name: scheme.name,
+    benefit: scheme.benefit,
+    urgency: scheme.urgency,
+    winterRelevance: scheme.winterRelevance,
+    documents: scheme.documents,
+    whereToApply: scheme.whereToApply,
+    source_url: scheme.source_url,
+    last_verified: scheme.last_verified,
+    estimatedAnnualValueINR: scheme.estimatedAnnualValueINR,
+    coverage: scheme.coverage,
+  }
+}
+
+export async function schemes(ids: string[]) {
+  if (
+    ids.some((id) => typeof id !== 'string' || id.trim().length === 0 || id.length > 80)
+  ) {
+    throw new Error('Please provide valid scheme IDs.')
+  }
+  const uniqueIds = [...new Set(ids)]
+  if (USE_MOCK) {
+    const schemeById = new Map(MOCK_SCHEMES.map((scheme) => [scheme.id, scheme]))
+    return {
+      schemes: uniqueIds
+        .map((id) => schemeById.get(id))
+        .filter((scheme): scheme is Scheme => scheme !== undefined)
+        .map(publicScheme),
+    }
+  }
+  const batches: string[][] = []
+  for (let index = 0; index < uniqueIds.length; index += 30) {
+    batches.push(uniqueIds.slice(index, index + 30))
+  }
+  const responses = await Promise.all(
+    batches.map((batch) => call({ action: 'schemes', ids: batch }, isSchemesResponse)),
+  )
+  return { schemes: responses.flatMap((response) => response.schemes) }
 }

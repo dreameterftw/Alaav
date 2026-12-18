@@ -9,6 +9,9 @@ import {
 import { AppProvider, useAppContext } from './state/AppContext'
 import { useT } from './i18n/useT'
 import IntakePage from './pages/IntakePage'
+import CirclePage from './pages/CirclePage'
+import KitPage from './pages/KitPage'
+import PlanPage from './pages/PlanPage'
 import ResultsPage from './pages/ResultsPage'
 import SchemePage from './pages/SchemePage'
 import StartPage from './pages/StartPage'
@@ -223,9 +226,9 @@ function AppLayout() {
             <Route path="/intake" element={<IntakePage />} />
             <Route path="/results" element={<ResultsPage />} />
             <Route path="/scheme/:id" element={<SchemePage />} />
-            <Route path="/plan" element={<PlaceholderPage title={t('pages.plan')} />} />
-            <Route path="/kit" element={<PlaceholderPage title={t('pages.kit')} />} />
-            <Route path="/circle" element={<PlaceholderPage title={t('pages.circle')} />} />
+            <Route path="/plan" element={<PlanPage />} />
+            <Route path="/kit" element={<KitPage />} />
+            <Route path="/circle" element={<CirclePage />} />
             <Route path="/near-me" element={<PlaceholderPage title={t('pages.nearMe')} />} />
             <Route path="/how-we-decide" element={<PlaceholderPage title={t('pages.howWeDecide')} />} />
             <Route path="/privacy" element={<PrivacyPage />} />

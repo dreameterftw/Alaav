@@ -25,6 +25,19 @@ const visibleSchemeFields = [
   'last_verified',
   'estimatedAnnualValueINR',
 ];
+const schemeLookupFields = [
+  'id',
+  'name',
+  'benefit',
+  'urgency',
+  'winterRelevance',
+  'documents',
+  'whereToApply',
+  'source_url',
+  'last_verified',
+  'estimatedAnnualValueINR',
+  'coverage',
+];
 
 class ApiError extends Error {
   constructor(statusCode, message) {
@@ -102,6 +115,10 @@ function getRequiredText(value, field, maxLength) {
 
 function selectSchemeFields(scheme) {
   return Object.fromEntries(visibleSchemeFields.map((field) => [field, scheme[field]]));
+}
+
+function selectSchemeLookupFields(scheme) {
+  return Object.fromEntries(schemeLookupFields.map((field) => [field, scheme[field]]));
 }
 
 function buildEvaluation(profile) {
@@ -221,8 +238,25 @@ async function handleAction(body) {
         throw new ApiError(502, 'Voice playback is unavailable right now. Please try again later.');
       }
     }
+    case 'schemes': {
+      if (!Array.isArray(body.ids) || body.ids.length > 30) {
+        throw new ApiError(400, 'Please provide up to 30 scheme IDs.');
+      }
+      if (body.ids.some((id) =>
+        typeof id !== 'string' || id.trim().length === 0 || id.length > 80
+      )) {
+        throw new ApiError(400, 'Each scheme ID must be a non-empty string of 80 characters or fewer.');
+      }
+      const uniqueIds = [...new Set(body.ids)];
+      return {
+        schemes: uniqueIds
+          .map((id) => schemeById.get(id))
+          .filter(Boolean)
+          .map(selectSchemeLookupFields),
+      };
+    }
     default:
-      throw new ApiError(400, 'Choose one of these actions: extract, evaluate, explain, or speak.');
+      throw new ApiError(400, 'Choose one of these actions: extract, evaluate, explain, speak, or schemes.');
   }
 }
 

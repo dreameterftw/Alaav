@@ -120,6 +120,73 @@ test('enforces text limits and supported languages', async () => {
   assert.equal(invalidLanguage.statusCode, 400);
 });
 
+test('schemes action returns only the public fields for known IDs', async () => {
+  const result = await handler(post({
+    action: 'schemes',
+    ids: ['nsap-old-age'],
+  }));
+  const body = JSON.parse(result.body);
+
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(Object.keys(body.schemes[0]).sort(), [
+    'benefit',
+    'coverage',
+    'documents',
+    'estimatedAnnualValueINR',
+    'id',
+    'last_verified',
+    'name',
+    'source_url',
+    'urgency',
+    'whereToApply',
+    'winterRelevance',
+  ].sort());
+  assert.equal(body.schemes[0].id, 'nsap-old-age');
+});
+
+test('schemes action skips unknown IDs and de-duplicates known IDs', async () => {
+  const result = await handler(post({
+    action: 'schemes',
+    ids: ['unknown', 'nsap-old-age', 'nsap-old-age'],
+  }));
+
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(
+    JSON.parse(result.body).schemes.map((scheme) => scheme.id),
+    ['nsap-old-age']
+  );
+});
+
+test('schemes action accepts the 30-ID limit', async () => {
+  const result = await handler(post({
+    action: 'schemes',
+    ids: Array.from({ length: 30 }, () => 'nsap-old-age'),
+  }));
+  const body = JSON.parse(result.body);
+
+  assert.equal(result.statusCode, 200);
+  assert.deepEqual(body.schemes.map((scheme) => scheme.id), ['nsap-old-age']);
+});
+
+test('schemes action rejects invalid ID lists', async (t) => {
+  const cases = [
+    'nsap-old-age',
+    Array.from({ length: 31 }, () => 'nsap-old-age'),
+    [42],
+    [''],
+    ['x'.repeat(81)],
+  ];
+
+  for (const ids of cases) {
+    await t.test(JSON.stringify(ids).slice(0, 100), async () => {
+      const result = await handler(post({ action: 'schemes', ids }));
+      const body = JSON.parse(result.body);
+      assert.equal(result.statusCode, 400);
+      assert.equal(typeof body.error, 'string');
+    });
+  }
+});
+
 test('parseJson accepts fenced JSON and safely rejects invalid responses', () => {
   assert.deepEqual(parseJson('```json\n{"age": 70}\n```'), { age: 70 });
   assert.deepEqual(parseJson('not json'), {});
