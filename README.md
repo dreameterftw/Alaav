@@ -5,9 +5,9 @@ Alaav is a free, privacy-first guide to indicative welfare-scheme eligibility an
 ## Local setup
 
 - Node.js 20 or newer
-- AWS CLI and AWS SAM CLI are needed for later AWS phases; neither is configured by this scaffold.
+- AWS CLI and AWS SAM CLI are needed for later AWS phases; neither is installed in this environment.
 - Configure AWS credentials and choose a region only on your own machine. Do not commit credentials or `.env` files.
-- In the AWS console, create a small monthly budget alert and confirm the required Bedrock model and Polly voice are available before deploying.
+- In the AWS console, create a monthly $1 budget with an email alert. Confirm Amazon Nova Lite access and copy the exact model ID or regional inference-profile ID, then check for an Indian English or Hindi neural Polly voice before deploying.
 
 ```powershell
 cd frontend
