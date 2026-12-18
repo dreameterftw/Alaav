@@ -108,18 +108,20 @@ function sanitizeProfile(value: unknown): Profile | null {
 function sanitizePlan(value: unknown): PlanEntry[] {
   if (!Array.isArray(value)) return []
   return value.flatMap((entry): PlanEntry[] => {
-    if (!isRecord(entry) || typeof entry.schemeId !== 'string' || !/^[a-z0-9-]{1,100}$/.test(entry.schemeId)) {
+    if (
+      !isRecord(entry) ||
+      typeof entry.schemeId !== 'string' ||
+      !/^[a-z0-9-]{1,100}$/.test(entry.schemeId) ||
+      entry.status !== 'to_do' ||
+      typeof entry.savedAt !== 'string' ||
+      !Number.isFinite(Date.parse(entry.savedAt))
+    ) {
       return []
     }
-    const statuses: PlanEntry['status'][] = ['todo', 'documents_ready', 'applied', 'received']
-    if (!statuses.includes(entry.status as PlanEntry['status'])) return []
     return [{
       schemeId: entry.schemeId,
-      status: entry.status as PlanEntry['status'],
-      deadline: typeof entry.deadline === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.deadline)
-        ? entry.deadline
-        : null,
-      skipped: entry.skipped === true,
+      status: 'to_do',
+      savedAt: entry.savedAt,
     }]
   })
 }

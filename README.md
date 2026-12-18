@@ -49,4 +49,4 @@ Provide the values for `ModelId`, `BedrockRegion`, `VoiceId`, and comma-separate
 
 For a local no-AWS evaluation check, run `npm run local` from `backend`. The Function URL's current CORS origin is `*` for development; tighten it to the deployed frontend origin before public use.
 
-The frontend foundation uses React Router, Tailwind CSS v4, English/Hindi UI strings, and versioned localStorage state. The API client offers a canned mock mode so the shell can be exercised before Lambda deployment.
+The frontend includes the guided intake, results, and scheme-detail flow. In mock mode, extraction and evaluation use canned demo data; speech playback reports that it needs the deployed API. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.

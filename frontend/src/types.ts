@@ -86,9 +86,8 @@ export interface EvaluateResponse {
 
 export interface PlanEntry {
   schemeId: string
-  status: 'todo' | 'documents_ready' | 'applied' | 'received'
-  deadline: string | null
-  skipped: boolean
+  status: 'to_do'
+  savedAt: string
 }
 
 export interface ExtractResponse {

@@ -8,7 +8,12 @@ import {
 } from 'react-router-dom'
 import { AppProvider, useAppContext } from './state/AppContext'
 import { useT } from './i18n/useT'
+import IntakePage from './pages/IntakePage'
+import ResultsPage from './pages/ResultsPage'
+import SchemePage from './pages/SchemePage'
+import StartPage from './pages/StartPage'
 import './App.css'
+import './Flow.css'
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -17,11 +22,6 @@ function PlaceholderPage({ title }: { title: string }) {
       <h1>{title}</h1>
     </section>
   )
-}
-
-function SchemePage() {
-  const t = useT()
-  return <PlaceholderPage title={t('pages.scheme')} />
 }
 
 function HomePage() {
@@ -219,9 +219,9 @@ function AppLayout() {
         <ErrorBoundary fallbackMessage={t('errors.app')}>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/start" element={<PlaceholderPage title={t('pages.start')} />} />
-            <Route path="/intake" element={<PlaceholderPage title={t('pages.intake')} />} />
-            <Route path="/results" element={<PlaceholderPage title={t('pages.results')} />} />
+            <Route path="/start" element={<StartPage />} />
+            <Route path="/intake" element={<IntakePage />} />
+            <Route path="/results" element={<ResultsPage />} />
             <Route path="/scheme/:id" element={<SchemePage />} />
             <Route path="/plan" element={<PlaceholderPage title={t('pages.plan')} />} />
             <Route path="/kit" element={<PlaceholderPage title={t('pages.kit')} />} />

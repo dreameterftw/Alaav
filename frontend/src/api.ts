@@ -24,9 +24,9 @@ const DEMO_PROFILE: Profile = {
   district: null,
   livesAlone: true,
   householdSize: 1,
-  incomeBand: 'under_1L',
+  incomeBand: null,
   occupation: 'retired',
-  hasRationCard: true,
+  hasRationCard: false,
   isWidow: null,
   hasDisability: false,
 }
@@ -54,14 +54,47 @@ const MOCK_SCHEMES: Scheme[] = [
       label: { en: 'Has a ration card', hi: 'राशन कार्ड है' },
     }],
     documents: [{
-      en: 'Ask your state food department which documents it accepts.',
-      hi: 'स्वीकार किए जाने वाले दस्तावेज़ों के लिए राज्य के खाद्य विभाग से पूछें।',
+      en: 'For a new ration card, ask the state food department which identity, residence, and household documents it currently accepts.',
+      hi: 'नए राशन कार्ड के लिए राज्य के खाद्य विभाग से पूछें कि अभी कौन-से पहचान, निवास और परिवार संबंधी दस्तावेज़ स्वीकार किए जाते हैं।',
     }],
     whereToApply: {
       en: 'Contact your state food department or a local fair-price shop.',
       hi: 'राज्य के खाद्य विभाग या स्थानीय उचित मूल्य की दुकान से संपर्क करें।',
     },
     source_url: 'https://nfsa.gov.in/portal/nfsa-act',
+    last_verified: '2026-12-18',
+    estimatedAnnualValueINR: 0,
+  },
+  {
+    id: 'nsap-old-age',
+    verified: true,
+    coverage: { level: 'national' },
+    name: {
+      en: 'National Social Assistance: old-age pension',
+      hi: 'राष्ट्रीय सामाजिक सहायता: वृद्धावस्था पेंशन',
+    },
+    benefit: {
+      en: "National old-age social assistance is listed by the Government of India's NSAP portal. Poverty-list identification and state/UT procedures also apply and must be confirmed locally.",
+      hi: 'भारत सरकार के एनएसएपी पोर्टल पर राष्ट्रीय वृद्धावस्था सामाजिक सहायता सूचीबद्ध है। गरीबी सूची में पहचान और राज्य/केंद्रशासित प्रदेश की प्रक्रिया भी लागू होती है, जिसकी स्थानीय पुष्टि ज़रूरी है।',
+    },
+    winterRelevance: 'high',
+    urgency: 'week',
+    rules: [{
+      field: 'age',
+      op: '>=',
+      value: 60,
+      fixable: false,
+      label: { en: 'Age 60 or above', hi: 'आयु 60 वर्ष या अधिक' },
+    }],
+    documents: [{
+      en: 'Ask the state/UT social-welfare office for its current poverty-list, age-proof, and application-document requirements.',
+      hi: 'गरीबी सूची, आयु प्रमाण और आवेदन के मौजूदा दस्तावेज़ों की आवश्यकताओं के लिए राज्य/केंद्रशासित प्रदेश के समाज कल्याण कार्यालय से पूछें।',
+    }],
+    whereToApply: {
+      en: 'Contact the state/UT social-welfare department or district office.',
+      hi: 'राज्य/केंद्रशासित प्रदेश के समाज कल्याण विभाग या जिला कार्यालय से संपर्क करें।',
+    },
+    source_url: 'https://nsap.dord.gov.in/guidelines.jsp',
     last_verified: '2026-12-18',
     estimatedAnnualValueINR: 0,
   },
@@ -273,16 +306,35 @@ export async function explain(
           : `There is not enough information to assess ${name}. Please confirm with the official office.`,
       }
     }
-    const missing = item.result.missing.map(({ label }) => label[lang]).join(', ')
-    return {
-      explanation: missing
-        ? lang === 'hi'
-          ? `${name}: ${missing} की जानकारी नहीं मिली। अंतिम पात्रता की पुष्टि सरकारी कार्यालय से करें।`
-          : `${name}: we still need to check ${missing}. Please confirm full eligibility with the official office.`
-        : lang === 'hi'
-          ? `${name} की कुछ शर्तें आपकी जानकारी से मेल खाती हैं। अंतिम पात्रता की पुष्टि सरकारी कार्यालय से करें।`
-          : `${name} may fit the details you shared. Please confirm full eligibility with the official office.`,
+    const passed = item.result.passed.map((label) => label[lang])
+    const failed = item.result.missing
+      .filter(({ kind }) => kind === 'fail')
+      .map(({ label }) => label[lang])
+    const unknown = item.result.missing
+      .filter(({ kind }) => kind === 'unknown')
+      .map(({ label }) => label[lang])
+
+    if (lang === 'hi') {
+      const details = [
+        passed.length ? `आपकी दी जानकारी में ${passed.join(', ')} मेल खाता है` : '',
+        failed.length ? `ये शर्तें पूरी नहीं होतीं: ${failed.join(', ')}` : '',
+        unknown.length ? `इन शर्तों की जानकारी नहीं मिली: ${unknown.join(', ')}` : '',
+      ].filter(Boolean)
+      const first = details.length
+        ? `${name}: ${details.join('; ')}।`
+        : `${name} के लिए दी गई जानकारी से पात्रता तय नहीं हो सकी।`
+      return { explanation: `${first} अंतिम पात्रता की पुष्टि सरकारी कार्यालय से करें।` }
     }
+
+    const details = [
+      passed.length ? `${passed.join(', ')} match the details you shared` : '',
+      failed.length ? `${failed.join(', ')} do not currently match` : '',
+      unknown.length ? `we do not know whether ${unknown.join(', ')} apply` : '',
+    ].filter(Boolean)
+    const first = details.length
+      ? `${name}: ${details.join('; ')}.`
+      : `There is not enough profile information to assess ${name}.`
+    return { explanation: `${first} Please confirm full eligibility with the official office.` }
   }
   return call({ action: 'explain', profile: whitelistProfile(profile), schemeId, lang }, isExplainResponse)
 }
