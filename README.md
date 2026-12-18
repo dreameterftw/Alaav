@@ -15,6 +15,8 @@ npm install
 npm run dev
 ```
 
+For a fresh clone, copy `frontend/.env.example` to `frontend/.env.local` and set `VITE_USE_MOCK=true` while the Lambda is not deployed. The included local `.env.local` is ignored by Git. After deployment, set `VITE_API_URL` to the Function URL and `VITE_USE_MOCK=false`.
+
 ```powershell
 cd backend
 npm test
@@ -46,3 +48,5 @@ sam deploy --guided
 Provide the values for `ModelId`, `BedrockRegion`, `VoiceId`, and comma-separated `BedrockResourceArns` when prompted. Keep AWS credentials outside the repository. `samconfig.toml` contains deployment defaults only; do not commit credential files or secrets.
 
 For a local no-AWS evaluation check, run `npm run local` from `backend`. The Function URL's current CORS origin is `*` for development; tighten it to the deployed frontend origin before public use.
+
+The frontend foundation uses React Router, Tailwind CSS v4, English/Hindi UI strings, and versioned localStorage state. The API client offers a canned mock mode so the shell can be exercised before Lambda deployment.

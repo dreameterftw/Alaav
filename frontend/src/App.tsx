@@ -1,121 +1,263 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Component, type ReactNode } from 'react'
+import {
+  BrowserRouter,
+  Link,
+  NavLink,
+  Route,
+  Routes,
+} from 'react-router-dom'
+import { AppProvider, useAppContext } from './state/AppContext'
+import { useT } from './i18n/useT'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+function PlaceholderPage({ title }: { title: string }) {
+  return (
+    <section className="placeholder-page">
+      <p className="eyebrow">{useT()('pages.comingSoon')}</p>
+      <h1>{title}</h1>
+    </section>
+  )
+}
+
+function SchemePage() {
+  const t = useT()
+  return <PlaceholderPage title={t('pages.scheme')} />
+}
+
+function HomePage() {
+  const t = useT()
+  const steps = [
+    { number: t('home.stepOne'), title: t('home.stepOneTitle'), body: t('home.stepOneBody') },
+    { number: t('home.stepTwo'), title: t('home.stepTwoTitle'), body: t('home.stepTwoBody') },
+    { number: t('home.stepThree'), title: t('home.stepThreeTitle'), body: t('home.stepThreeBody') },
+  ]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className="home-page">
+      <section className="home-hero">
+        <p className="eyebrow">{t('home.eyebrow')}</p>
+        <h1>{t('home.title')}</h1>
+        <p className="hero-description">{t('home.description')}</p>
+        <Link className="button button-primary hero-button" to="/start">
+          {t('home.start')}
+          <span aria-hidden="true">→</span>
+        </Link>
+        <p className="hero-note">{t('home.freeNote')}</p>
+      </section>
+
+      <section className="cold-wave-card" aria-labelledby="cold-wave-title">
+        <span className="cold-wave-mark" aria-hidden="true">✦</span>
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
+          <h2 id="cold-wave-title">{t('home.coldWaveTitle')}</h2>
+          <p>{t('home.coldWaveBody')}</p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+      </section>
+
+      <section className="how-it-works" aria-labelledby="how-it-works-title">
+        <p className="eyebrow">{t('home.stepsEyebrow')}</p>
+        <h2 id="how-it-works-title">{t('home.stepsTitle')}</h2>
+        <div className="step-grid">
+          {steps.map((step) => (
+            <article className="step-card" key={step.number}>
+              <span className="step-number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function PrivacyPage() {
+  const t = useT()
+  const promises = [
+    { title: t('privacy.promiseOneTitle'), body: t('privacy.promiseOneBody') },
+    { title: t('privacy.promiseTwoTitle'), body: t('privacy.promiseTwoBody') },
+    { title: t('privacy.promiseThreeTitle'), body: t('privacy.promiseThreeBody') },
+  ]
+
+  return (
+    <section className="privacy-page">
+      <p className="eyebrow">{t('privacy.eyebrow')}</p>
+      <h1>{t('privacy.title')}</h1>
+      <p className="page-intro">{t('privacy.intro')}</p>
+      <ul className="promise-list">
+        {promises.map((promise) => (
+          <li className="promise-card" key={promise.title}>
+            <span className="promise-check" aria-hidden="true">✓</span>
+            <div>
+              <h2>{promise.title}</h2>
+              <p>{promise.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="privacy-disclaimer">{t('privacy.disclaimer')}</p>
+    </section>
+  )
+}
+
+class ErrorBoundary extends Component<
+  { children: ReactNode; fallbackMessage: string },
+  { hasError: boolean }
+> {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <div className="error-message" role="alert">{this.props.fallbackMessage}</div>
+    }
+    return this.props.children
+  }
+}
+
+function BottomNavigation() {
+  const t = useT()
+  const links = [
+    { to: '/', label: t('nav.home'), end: true },
+    { to: '/plan', label: t('nav.myPlan'), end: false },
+    { to: '/near-me', label: t('nav.nearMe'), end: false },
+    { to: '/privacy', label: t('nav.privacy'), end: false },
+  ]
+
+  return (
+    <nav className="bottom-nav" aria-label={t('nav.mobile')}>
+      {links.map((link) => (
+        <NavLink
+          end={link.end}
+          key={link.to}
+          to={link.to}
+          className={({ isActive }) => isActive ? 'bottom-nav-link active' : 'bottom-nav-link'}
         >
-          Count is {count}
-        </button>
-      </section>
+          {link.label}
+        </NavLink>
+      ))}
+    </nav>
+  )
+}
 
-      <div className="ticks"></div>
+function AppLayout() {
+  const t = useT()
+  const {
+    language,
+    setLanguage,
+    largeText,
+    setLargeText,
+    highContrast,
+    setHighContrast,
+    storageAvailable,
+  } = useAppContext()
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">{t('a11y.skip')}</a>
+      <header className="site-header">
+        <div className="header-top">
+          <Link className="wordmark" to="/" aria-label={t('brand.homeLabel')}>
+            <span className="wordmark-symbol" aria-hidden="true">✦</span>
+            <span>{t('brand.name')}</span>
+          </Link>
+
+          <div className="header-controls">
+            <div className="language-toggle" role="group" aria-label={t('a11y.language')}>
+              <button
+                type="button"
+                aria-pressed={language === 'en'}
+                onClick={() => setLanguage('en')}
+              >
+                {t('a11y.english')}
+              </button>
+              <button
+                type="button"
+                aria-pressed={language === 'hi'}
+                onClick={() => setLanguage('hi')}
+              >
+                {t('a11y.hindi')}
+              </button>
+            </div>
+            <button
+              className="setting-button"
+              type="button"
+              aria-label={largeText ? t('a11y.normalText') : t('a11y.largeText')}
+              aria-pressed={largeText}
+              onClick={() => setLargeText(!largeText)}
+            >
+              {largeText ? t('a11y.normalTextButton') : t('a11y.largeTextButton')}
+            </button>
+            <button
+              className="setting-button contrast-button"
+              type="button"
+              aria-label={highContrast ? t('a11y.standardContrast') : t('a11y.highContrast')}
+              aria-pressed={highContrast}
+              onClick={() => setHighContrast(!highContrast)}
+            >
+              {highContrast ? t('a11y.standardContrast') : t('a11y.highContrast')}
+            </button>
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <div className="header-bottom">
+          <p className="brand-tagline">{t('brand.tagline')}</p>
+          <nav className="desktop-nav" aria-label={t('nav.primary')}>
+            <Link to="/start">{t('nav.start')}</Link>
+            <Link to="/how-we-decide">{t('nav.howWeDecide')}</Link>
+          </nav>
+        </div>
+      </header>
+
+      {!storageAvailable && (
+        <p className="storage-notice" role="status">{t('a11y.storageUnavailable')}</p>
+      )}
+
+      <main className="main-content" id="main-content" tabIndex={-1}>
+        <ErrorBoundary fallbackMessage={t('errors.app')}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/start" element={<PlaceholderPage title={t('pages.start')} />} />
+            <Route path="/intake" element={<PlaceholderPage title={t('pages.intake')} />} />
+            <Route path="/results" element={<PlaceholderPage title={t('pages.results')} />} />
+            <Route path="/scheme/:id" element={<SchemePage />} />
+            <Route path="/plan" element={<PlaceholderPage title={t('pages.plan')} />} />
+            <Route path="/kit" element={<PlaceholderPage title={t('pages.kit')} />} />
+            <Route path="/circle" element={<PlaceholderPage title={t('pages.circle')} />} />
+            <Route path="/near-me" element={<PlaceholderPage title={t('pages.nearMe')} />} />
+            <Route path="/how-we-decide" element={<PlaceholderPage title={t('pages.howWeDecide')} />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </ErrorBoundary>
+      </main>
+
+      <BottomNavigation />
+    </div>
+  )
+}
+
+function NotFoundPage() {
+  const t = useT()
+  return (
+    <section className="placeholder-page">
+      <p className="eyebrow">{t('errors.notFound')}</p>
+      <h1>{t('errors.notFoundTitle')}</h1>
+      <p>{t('errors.notFoundBody')}</p>
+      <Link className="button button-primary" to="/">{t('nav.home')}</Link>
+    </section>
+  )
+}
+
+function App() {
+  return (
+    <AppProvider>
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
+    </AppProvider>
   )
 }
 
