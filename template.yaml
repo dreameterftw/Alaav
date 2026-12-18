@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Alaav eligibility API with Amazon Bedrock and Amazon Polly
+
+Parameters:
+  ModelId:
+    Type: String
+    Description: Exact Bedrock model ID or inference profile ID for the selected region.
+  BedrockRegion:
+    Type: String
+    Description: AWS region that serves the selected Bedrock model or inference profile.
+  VoiceId:
+    Type: String
+    Description: Polly neural voice ID available in the function region.
+  BedrockResourceArns:
+    Type: CommaDelimitedList
+    Description: Exact Bedrock inference-profile and model resource ARNs required by this model.
+
+Resources:
+  AlaavApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: index.handler
+      Runtime: nodejs22.x
+      Timeout: 20
+      MemorySize: 256
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModelId
+          BEDROCK_REGION: !Ref BedrockRegion
+          VOICE_ID: !Ref VoiceId
+      Policies:
+        - Statement:
+            - Sid: InvokeSelectedBedrockModel
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource: !Ref BedrockResourceArns
+            - Sid: SynthesizeSpeech
+              Effect: Allow
+              Action:
+                - polly:SynthesizeSpeech
+              Resource: '*'
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - '*'
+          AllowMethods:
+            - POST
+          AllowHeaders:
+            - content-type
+
+Outputs:
+  AlaavFunctionUrl:
+    Description: Public Function URL for the Alaav API
+    Value: !GetAtt AlaavApiUrl.FunctionUrl

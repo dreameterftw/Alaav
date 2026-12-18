@@ -5,10 +5,15 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
-    "validate": "node validate.js"
+    "validate": "node validate.js",
+    "local": "node scripts/local.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1193.0",
+    "@aws-sdk/client-polly": "^3.1193.0"
+  }
 }
