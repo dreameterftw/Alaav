@@ -1,0 +1,273 @@
+[
+  {
+    "id": "nfsa-foodgrains",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "National Food Security Act foodgrain entitlement", "hi": "राष्ट्रीय खाद्य सुरक्षा अधिनियम के तहत अनाज का अधिकार" },
+    "benefit": { "en": "Priority households are entitled to 5 kg per person per month and Antyodaya Anna Yojana households to 35 kg per family per month. State governments identify eligible households. A ration card alone does not confirm the household category or current entitlement.", "hi": "प्राथमिकता वाले परिवारों को प्रति व्यक्ति हर महीने 5 किलोग्राम और अंत्योदय अन्न योजना के परिवारों को प्रति परिवार हर महीने 35 किलोग्राम अनाज मिलता है। पात्र परिवारों की पहचान राज्य सरकार करती है। केवल राशन कार्ड से परिवार की श्रेणी या मौजूदा हक की पुष्टि नहीं होती।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "hasRationCard", "op": "==", "value": true, "fixable": true, "label": { "en": "Has a ration card", "hi": "राशन कार्ड है" } }
+    ],
+    "documents": [
+      { "en": "For a new ration card, ask the state food department which identity, residence, and household documents it currently accepts.", "hi": "नए राशन कार्ड के लिए राज्य के खाद्य विभाग से पूछें कि अभी कौन-से पहचान, निवास और परिवार संबंधी दस्तावेज़ स्वीकार किए जाते हैं।" }
+    ],
+    "whereToApply": { "en": "Contact the state food and civil supplies department or a local fair-price shop. The State/UT identifies households and issues ration cards.", "hi": "राज्य के खाद्य एवं नागरिक आपूर्ति विभाग या स्थानीय उचित मूल्य की दुकान से संपर्क करें। राज्य/केंद्रशासित प्रदेश परिवारों की पहचान करके राशन कार्ड जारी करता है।" },
+    "source_url": "https://nfsa.gov.in/portal/nfsa-act",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "pmuy",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "Pradhan Mantri Ujjwala Yojana", "hi": "प्रधानमंत्री उज्ज्वला योजना" },
+    "benefit": { "en": "For an adult woman from a poor household with no LPG connection in the household. The applicant must submit the prescribed deprivation declaration. The profile does not capture gender, household LPG connections, or that declaration, so confirm them with an LPG distributor. The official page lists connection assistance of ₹2,050 for a 14.2 kg cylinder or ₹1,300 for a 5 kg cylinder, plus a first refill and stove.", "hi": "गरीब परिवार की वयस्क महिला के लिए, जिसके परिवार में पहले से एलपीजी कनेक्शन न हो। आवेदक को निर्धारित वंचना घोषणा देनी होती है। प्रोफ़ाइल में लिंग, परिवार का एलपीजी कनेक्शन या यह घोषणा दर्ज नहीं होती, इसलिए एलपीजी वितरक से पुष्टि करें। आधिकारिक पृष्ठ पर 14.2 किलोग्राम सिलेंडर के लिए ₹2,050 या 5 किलोग्राम सिलेंडर के लिए ₹1,300 की कनेक्शन सहायता, साथ में पहला रिफिल और चूल्हा दिया गया है।" },
+    "winterRelevance": "medium",
+    "urgency": "month",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 18, "fixable": false, "label": { "en": "Age 18 or above", "hi": "आयु 18 वर्ष या अधिक" } }
+    ],
+    "documents": [
+      { "en": "KYC form, Aadhaar, address proof if needed, ration card or other household-composition proof, bank details, and the deprivation declaration; see the official checklist.", "hi": "केवाईसी फ़ॉर्म, आधार, आवश्यक होने पर पता प्रमाण, राशन कार्ड या परिवार संरचना का अन्य प्रमाण, बैंक विवरण और वंचना घोषणा; आधिकारिक सूची देखें।" }
+    ],
+    "whereToApply": { "en": "Apply through a participating LPG distributor or use the official PMUY website to find a distributor.", "hi": "भाग लेने वाले एलपीजी वितरक के माध्यम से आवेदन करें या वितरक खोजने के लिए आधिकारिक पीएमयूवाई वेबसाइट देखें।" },
+    "source_url": "https://www.pmuy.gov.in/index.aspx",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "pm-sym",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "Pradhan Mantri Shram Yogi Maandhan", "hi": "प्रधानमंत्री श्रम योगी मानधन" },
+    "benefit": { "en": "A voluntary, contributory pension for unorganised workers aged 18–40 with monthly income up to ₹15,000; the Government of India matches the contribution. The profile can check age, but does not establish unorganised-worker status or exact monthly income. The official page lists an assured pension of ₹3,000 per month after age 60; confirm current contribution and exclusions before applying.", "hi": "18–40 वर्ष के असंगठित कामगारों के लिए स्वैच्छिक अंशदायी पेंशन, जिनकी मासिक आय ₹15,000 तक हो; भारत सरकार बराबर अंशदान करती है। प्रोफ़ाइल आयु जाँच सकती है, लेकिन असंगठित कामगार की स्थिति या सटीक मासिक आय की पुष्टि नहीं करती। आधिकारिक पृष्ठ 60 वर्ष के बाद ₹3,000 मासिक सुनिश्चित पेंशन बताता है; आवेदन से पहले मौजूदा अंशदान और अपवर्जन की पुष्टि करें।" },
+    "winterRelevance": "low",
+    "urgency": "later",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 18, "fixable": false, "label": { "en": "Entry age is at least 18", "hi": "प्रवेश की आयु कम-से-कम 18 वर्ष है" } },
+      { "field": "age", "op": "<=", "value": 40, "fixable": false, "label": { "en": "Entry age is at most 40", "hi": "प्रवेश की आयु अधिकतम 40 वर्ष है" } }
+    ],
+    "documents": [
+      { "en": "Confirm the current enrolment documents and contribution amount in the official PM-SYM enrolment flow.", "hi": "आधिकारिक पीएम-एसवाईएम नामांकन प्रक्रिया में मौजूदा दस्तावेज़ और अंशदान राशि की पुष्टि करें।" }
+    ],
+    "whereToApply": { "en": "Use the official Maandhan portal or ask an authorised Common Service Centre about enrolment.", "hi": "आधिकारिक मानधन पोर्टल का उपयोग करें या नामांकन के लिए अधिकृत कॉमन सर्विस सेंटर से पूछें।" },
+    "source_url": "https://maandhan.in/",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "nps-traders",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "National Pension Scheme for Traders and Self-employed Persons", "hi": "व्यापारियों और स्वरोज़गार व्यक्तियों के लिए राष्ट्रीय पेंशन योजना" },
+    "benefit": { "en": "A voluntary, contributory pension for eligible shopkeepers, retail traders, and self-employed persons aged 18–40 whose annual turnover does not exceed ₹1.5 crore. The profile checks age and a broad self-employed category, but not shop ownership or turnover; confirm these conditions and current exclusions on the official portal. The listed pension is ₹3,000 per month after age 60.", "hi": "18–40 वर्ष के पात्र दुकानदारों, खुदरा व्यापारियों और स्वरोज़गार व्यक्तियों के लिए स्वैच्छिक अंशदायी पेंशन, जिनका वार्षिक कारोबार ₹1.5 करोड़ से अधिक न हो। प्रोफ़ाइल आयु और व्यापक स्वरोज़गार श्रेणी जाँचती है, लेकिन दुकान के स्वामित्व या कारोबार की पुष्टि नहीं करती; आधिकारिक पोर्टल पर इन शर्तों और मौजूदा अपवर्जनों की पुष्टि करें। सूचीबद्ध पेंशन 60 वर्ष के बाद ₹3,000 प्रति माह है।" },
+    "winterRelevance": "low",
+    "urgency": "later",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 18, "fixable": false, "label": { "en": "Entry age is at least 18", "hi": "प्रवेश की आयु कम-से-कम 18 वर्ष है" } },
+      { "field": "age", "op": "<=", "value": 40, "fixable": false, "label": { "en": "Entry age is at most 40", "hi": "प्रवेश की आयु अधिकतम 40 वर्ष है" } },
+      { "field": "occupation", "op": "==", "value": "self_employed", "fixable": false, "label": { "en": "Self-employed", "hi": "स्वरोज़गार करते हैं" } }
+    ],
+    "documents": [
+      { "en": "Confirm the current enrolment documents and contribution amount in the official Maandhan enrolment flow.", "hi": "आधिकारिक मानधन नामांकन प्रक्रिया में मौजूदा दस्तावेज़ और अंशदान राशि की पुष्टि करें।" }
+    ],
+    "whereToApply": { "en": "Use the official Maandhan portal or ask an authorised Common Service Centre about enrolment.", "hi": "आधिकारिक मानधन पोर्टल का उपयोग करें या नामांकन के लिए अधिकृत कॉमन सर्विस सेंटर से पूछें।" },
+    "source_url": "https://maandhan.in/",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "e-shram",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "e-Shram registration", "hi": "ई-श्रम पंजीकरण" },
+    "benefit": { "en": "A national database and one-stop platform for unorganised workers, with links to social-security services. Registration itself is not a cash benefit. This profile does not capture all registration criteria or scheme-specific exclusions, so treat this only as a referral to check the official registration flow.", "hi": "असंगठित कामगारों के लिए राष्ट्रीय डेटाबेस और सामाजिक सुरक्षा सेवाओं से जोड़ने वाला मंच। केवल पंजीकरण से नकद लाभ नहीं मिलता। यह प्रोफ़ाइल पंजीकरण की सभी शर्तें या योजना-विशिष्ट अपवर्जन दर्ज नहीं करती, इसलिए इसे केवल आधिकारिक पंजीकरण प्रक्रिया देखने की सूचना मानें।" },
+    "winterRelevance": "low",
+    "urgency": "later",
+    "rules": [],
+    "documents": [
+      { "en": "Check the live registration flow for current identity, contact, and bank details requirements.", "hi": "पहचान, संपर्क और बैंक विवरण की मौजूदा आवश्यकताओं के लिए चालू पंजीकरण प्रक्रिया देखें।" }
+    ],
+    "whereToApply": { "en": "Register through the official e-Shram portal or ask a Common Service Centre for help.", "hi": "आधिकारिक ई-श्रम पोर्टल पर पंजीकरण करें या सहायता के लिए कॉमन सर्विस सेंटर से पूछें।" },
+    "source_url": "https://eshram.gov.in/indexmain",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "pm-kisan",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "Pradhan Mantri Kisan Samman Nidhi", "hi": "प्रधानमंत्री किसान सम्मान निधि" },
+    "benefit": { "en": "Income support for eligible farmer families. Farmer occupation alone does not establish land ownership, the applicable family unit, exclusion status, or mandatory eKYC. The official portal asks farmers to check their status and current exclusions; confirm every condition there before treating this as a match.", "hi": "पात्र किसान परिवारों के लिए आय सहायता। केवल किसान व्यवसाय से भूमि स्वामित्व, लागू परिवार इकाई, अपवर्जन स्थिति या अनिवार्य ई-केवाईसी की पुष्टि नहीं होती। आधिकारिक पोर्टल किसानों को अपनी स्थिति और मौजूदा अपवर्जन जाँचने को कहता है; इसे पात्रता मानने से पहले वहाँ सभी शर्तें जाँचें।" },
+    "winterRelevance": "medium",
+    "urgency": "month",
+    "rules": [
+      { "field": "occupation", "op": "==", "value": "farmer", "fixable": false, "label": { "en": "Works as a farmer", "hi": "किसान के रूप में काम करते हैं" } }
+    ],
+    "documents": [
+      { "en": "Check the official portal for current registration documents and eKYC requirements.", "hi": "पंजीकरण के मौजूदा दस्तावेज़ों और ई-केवाईसी आवश्यकताओं के लिए आधिकारिक पोर्टल देखें।" }
+    ],
+    "whereToApply": { "en": "Check eligibility and application status on the official PM-Kisan portal or contact a local agriculture office/authorised service centre.", "hi": "आधिकारिक पीएम-किसान पोर्टल पर पात्रता और आवेदन स्थिति जाँचें या स्थानीय कृषि कार्यालय/अधिकृत सेवा केंद्र से संपर्क करें।" },
+    "source_url": "https://pmkisan.gov.in/",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "nsap-old-age",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "National Social Assistance: old-age pension", "hi": "राष्ट्रीय सामाजिक सहायता: वृद्धावस्था पेंशन" },
+    "benefit": { "en": "National old-age social assistance is listed by the Government of India's NSAP portal. The scheme guideline lists age 60 and above; poverty-list identification and state/UT procedures also apply and must be confirmed locally. State top-ups and payment amounts vary, so no annual value is estimated.", "hi": "भारत सरकार के एनएसएपी पोर्टल पर राष्ट्रीय वृद्धावस्था सामाजिक सहायता सूचीबद्ध है। योजना दिशानिर्देश में आयु 60 वर्ष या अधिक दी गई है; गरीबी सूची में पहचान और राज्य/केंद्रशासित प्रदेश की प्रक्रिया भी लागू होती है, जिसकी स्थानीय पुष्टि ज़रूरी है। राज्य की अतिरिक्त सहायता और भुगतान राशि अलग-अलग हो सकती है, इसलिए वार्षिक मूल्य नहीं आँका गया है।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 60, "fixable": false, "label": { "en": "Age 60 or above", "hi": "आयु 60 वर्ष या अधिक" } }
+    ],
+    "documents": [
+      { "en": "Ask the state/UT social-welfare office for its current poverty-list, age-proof, and application-document requirements.", "hi": "गरीबी सूची, आयु प्रमाण और आवेदन के मौजूदा दस्तावेज़ों की आवश्यकताओं के लिए राज्य/केंद्रशासित प्रदेश के समाज कल्याण कार्यालय से पूछें।" }
+    ],
+    "whereToApply": { "en": "Contact the state/UT social-welfare department or district office; the NSAP portal links official programme information.", "hi": "राज्य/केंद्रशासित प्रदेश के समाज कल्याण विभाग या जिला कार्यालय से संपर्क करें; एनएसएपी पोर्टल पर आधिकारिक कार्यक्रम जानकारी उपलब्ध है।" },
+    "source_url": "https://nsap.dord.gov.in/guidelines.jsp",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "nsap-widow",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "National Social Assistance: widow pension", "hi": "राष्ट्रीय सामाजिक सहायता: विधवा पेंशन" },
+    "benefit": { "en": "National widow social assistance is listed by the Government of India's NSAP portal. The scheme guideline lists widows aged 40–79; poverty-list identification and state/UT procedures also apply and must be confirmed locally. State top-ups and payment amounts vary, so no annual value is estimated.", "hi": "भारत सरकार के एनएसएपी पोर्टल पर राष्ट्रीय विधवा सामाजिक सहायता सूचीबद्ध है। योजना दिशानिर्देश में 40–79 वर्ष की विधवाएँ दी गई हैं; गरीबी सूची में पहचान और राज्य/केंद्रशासित प्रदेश की प्रक्रिया भी लागू होती है, जिसकी स्थानीय पुष्टि ज़रूरी है। राज्य की अतिरिक्त सहायता और भुगतान राशि अलग-अलग हो सकती है, इसलिए वार्षिक मूल्य नहीं आँका गया है।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 40, "fixable": false, "label": { "en": "Age 40 or above", "hi": "आयु 40 वर्ष या अधिक" } },
+      { "field": "age", "op": "<=", "value": 79, "fixable": false, "label": { "en": "Age 79 or below", "hi": "आयु 79 वर्ष या उससे कम" } },
+      { "field": "isWidow", "op": "==", "value": true, "fixable": false, "label": { "en": "Is a widow", "hi": "विधवा हैं" } }
+    ],
+    "documents": [
+      { "en": "Ask the state/UT social-welfare office for its current widow-status, poverty-list, and application-document requirements.", "hi": "विधवा स्थिति, गरीबी सूची और आवेदन के मौजूदा दस्तावेज़ों की आवश्यकताओं के लिए राज्य/केंद्रशासित प्रदेश के समाज कल्याण कार्यालय से पूछें।" }
+    ],
+    "whereToApply": { "en": "Contact the state/UT social-welfare department or district office; the NSAP portal links official programme information.", "hi": "राज्य/केंद्रशासित प्रदेश के समाज कल्याण विभाग या जिला कार्यालय से संपर्क करें; एनएसएपी पोर्टल पर आधिकारिक कार्यक्रम जानकारी उपलब्ध है।" },
+    "source_url": "https://nsap.dord.gov.in/guidelines.jsp",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "nsap-disability",
+    "verified": true,
+    "coverage": { "level": "national" },
+    "name": { "en": "National Social Assistance: disability pension", "hi": "राष्ट्रीय सामाजिक सहायता: दिव्यांग पेंशन" },
+    "benefit": { "en": "National disability social assistance is listed by the Government of India's NSAP portal. The scheme guideline lists people aged 18–79 with severe or multiple disabilities; the exact disability certification, poverty-list identification, and state/UT procedures must be confirmed locally. State top-ups and payment amounts vary, so no annual value is estimated.", "hi": "भारत सरकार के एनएसएपी पोर्टल पर राष्ट्रीय दिव्यांग सामाजिक सहायता सूचीबद्ध है। योजना दिशानिर्देश में 18–79 वर्ष के गंभीर या बहु-दिव्यांगता वाले लोग दिए गए हैं; दिव्यांगता प्रमाणन, गरीबी सूची में पहचान और राज्य/केंद्रशासित प्रदेश की प्रक्रिया की स्थानीय पुष्टि ज़रूरी है। राज्य की अतिरिक्त सहायता और भुगतान राशि अलग-अलग हो सकती है, इसलिए वार्षिक मूल्य नहीं आँका गया है।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 18, "fixable": false, "label": { "en": "Age 18 or above", "hi": "आयु 18 वर्ष या अधिक" } },
+      { "field": "age", "op": "<=", "value": 79, "fixable": false, "label": { "en": "Age 79 or below", "hi": "आयु 79 वर्ष या उससे कम" } },
+      { "field": "hasDisability", "op": "==", "value": true, "fixable": false, "label": { "en": "Has a disability", "hi": "दिव्यांगता है" } }
+    ],
+    "documents": [
+      { "en": "Ask the state/UT social-welfare office for its current disability-certificate, poverty-list, and application-document requirements.", "hi": "दिव्यांगता प्रमाणपत्र, गरीबी सूची और आवेदन के मौजूदा दस्तावेज़ों की आवश्यकताओं के लिए राज्य/केंद्रशासित प्रदेश के समाज कल्याण कार्यालय से पूछें।" }
+    ],
+    "whereToApply": { "en": "Contact the state/UT social-welfare department or district office; the NSAP portal links official programme information.", "hi": "राज्य/केंद्रशासित प्रदेश के समाज कल्याण विभाग या जिला कार्यालय से संपर्क करें; एनएसएपी पोर्टल पर आधिकारिक कार्यक्रम जानकारी उपलब्ध है।" },
+    "source_url": "https://nsap.dord.gov.in/guidelines.jsp",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "delhi-old-age-assistance",
+    "verified": true,
+    "coverage": { "level": "state", "states": ["Delhi"] },
+    "name": { "en": "Delhi Old Age Assistance", "hi": "दिल्ली वृद्धावस्था सहायता" },
+    "benefit": { "en": "Delhi's official page lists monthly assistance of ₹2,000 for ages 60–69 (with a possible additional ₹500 for specified communities) and ₹2,500 for age 70+. Eligibility also requires at least five years' Delhi residence, annual family income below ₹1 lakh, Aadhaar, a qualifying Delhi bank account, and no similar pension. The profile does not capture all these conditions; confirm with the district office.", "hi": "दिल्ली के आधिकारिक पृष्ठ पर 60–69 वर्ष के लिए ₹2,000 मासिक सहायता (निर्दिष्ट समुदायों के लिए संभावित अतिरिक्त ₹500) और 70 वर्ष या अधिक के लिए ₹2,500 मासिक सहायता दी गई है। पात्रता के लिए दिल्ली में कम-से-कम पाँच वर्ष निवास, ₹1 लाख से कम वार्षिक पारिवारिक आय, आधार, पात्र दिल्ली बैंक खाता और समान पेंशन न मिलना भी आवश्यक है। प्रोफ़ाइल सभी शर्तें दर्ज नहीं करती; जिला कार्यालय से पुष्टि करें।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "age", "op": ">=", "value": 61, "fixable": false, "label": { "en": "Age is above 60", "hi": "आयु 60 वर्ष से अधिक है" } },
+      { "field": "incomeBand", "op": "==", "value": "under_1L", "fixable": false, "label": { "en": "Annual family income is below ₹1 lakh", "hi": "वार्षिक पारिवारिक आय ₹1 लाख से कम है" } }
+    ],
+    "documents": [
+      { "en": "Age proof, Delhi residence proof covering five years, bank-account details, income self-declaration, and a photo; check the official page for acceptable documents.", "hi": "आयु प्रमाण, पाँच वर्ष का दिल्ली निवास प्रमाण, बैंक खाते का विवरण, आय की स्व-घोषणा और फोटो; स्वीकार्य दस्तावेज़ों के लिए आधिकारिक पृष्ठ देखें।" }
+    ],
+    "whereToApply": { "en": "Apply on the Delhi e-District portal or contact the concerned District Social Welfare Office.", "hi": "दिल्ली ई-डिस्ट्रिक्ट पोर्टल पर आवेदन करें या संबंधित जिला समाज कल्याण कार्यालय से संपर्क करें।" },
+    "source_url": "https://socialwelfare.delhi.gov.in/social/financials-assistance-schemes",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "delhi-disability-assistance",
+    "verified": true,
+    "coverage": { "level": "state", "states": ["Delhi"] },
+    "name": { "en": "Delhi Financial Assistance for Persons with Special Needs", "hi": "विशेष आवश्यकता वाले व्यक्तियों के लिए दिल्ली वित्तीय सहायता" },
+    "benefit": { "en": "The official Delhi page lists ₹2,500 per month for qualifying persons with special needs. It also requires age below 60, at least 40% qualifying disability, five years' Delhi residence, annual family income below ₹1 lakh, prescribed disability certification, Aadhaar and no similar assistance. The profile cannot verify all these conditions; confirm with the district office.", "hi": "दिल्ली के आधिकारिक पृष्ठ पर पात्र विशेष आवश्यकता वाले व्यक्तियों के लिए ₹2,500 मासिक सहायता दी गई है। इसके लिए 60 वर्ष से कम आयु, कम-से-कम 40% पात्र दिव्यांगता, दिल्ली में पाँच वर्ष निवास, ₹1 लाख से कम वार्षिक पारिवारिक आय, निर्धारित दिव्यांगता प्रमाणपत्र, आधार और समान सहायता न मिलना भी आवश्यक है। प्रोफ़ाइल सभी शर्तें सत्यापित नहीं करती; जिला कार्यालय से पुष्टि करें।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "age", "op": "<=", "value": 59, "fixable": false, "label": { "en": "Age is below 60", "hi": "आयु 60 वर्ष से कम है" } },
+      { "field": "hasDisability", "op": "==", "value": true, "fixable": false, "label": { "en": "Has a disability", "hi": "दिव्यांगता है" } },
+      { "field": "incomeBand", "op": "==", "value": "under_1L", "fixable": false, "label": { "en": "Annual family income is below ₹1 lakh", "hi": "वार्षिक पारिवारिक आय ₹1 लाख से कम है" } }
+    ],
+    "documents": [
+      { "en": "Age proof, Delhi residence proof covering five years, government-hospital disability certificate, bank-account details, income self-declaration, and a photo.", "hi": "आयु प्रमाण, पाँच वर्ष का दिल्ली निवास प्रमाण, सरकारी अस्पताल का दिव्यांगता प्रमाणपत्र, बैंक खाते का विवरण, आय की स्व-घोषणा और फोटो।" }
+    ],
+    "whereToApply": { "en": "Apply on the Delhi e-District portal or contact the concerned District Social Welfare Office.", "hi": "दिल्ली ई-डिस्ट्रिक्ट पोर्टल पर आवेदन करें या संबंधित जिला समाज कल्याण कार्यालय से संपर्क करें।" },
+    "source_url": "https://socialwelfare.delhi.gov.in/social/financials-assistance-schemes",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "delhi-high-support-disability-assistance",
+    "verified": true,
+    "coverage": { "level": "state", "states": ["Delhi"] },
+    "name": { "en": "Delhi Assistance for Persons with Benchmark Disabilities and High Support Needs", "hi": "उच्च सहायता आवश्यकता वाले बेंचमार्क दिव्यांग व्यक्तियों के लिए दिल्ली सहायता" },
+    "benefit": { "en": "Delhi's official page lists ₹6,000 per month for eligible people with benchmark disabilities and high support needs, in addition to the other listed disability assistance if eligible. Requirements include five years' Delhi residence, a permanent benchmark-disability certificate, an assessment score of 60–100, annual family income no more than ₹1 lakh, and not being a government employee. The profile cannot assess support needs or verify all conditions; confirm with the department.", "hi": "दिल्ली के आधिकारिक पृष्ठ पर पात्र बेंचमार्क दिव्यांगता और उच्च सहायता आवश्यकता वाले लोगों के लिए ₹6,000 मासिक सहायता दी गई है; पात्र होने पर यह अन्य सूचीबद्ध दिव्यांग सहायता के अतिरिक्त है। शर्तों में दिल्ली में पाँच वर्ष निवास, स्थायी बेंचमार्क दिव्यांगता प्रमाणपत्र, 60–100 का आकलन स्कोर, ₹1 लाख तक वार्षिक पारिवारिक आय और सरकारी कर्मचारी न होना शामिल है। प्रोफ़ाइल सहायता आवश्यकता का आकलन या सभी शर्तों की पुष्टि नहीं कर सकती; विभाग से पूछें।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [
+      { "field": "hasDisability", "op": "==", "value": true, "fixable": false, "label": { "en": "Has a disability", "hi": "दिव्यांगता है" } },
+      { "field": "incomeBand", "op": "==", "value": "under_1L", "fixable": false, "label": { "en": "Annual family income is below ₹1 lakh", "hi": "वार्षिक पारिवारिक आय ₹1 लाख से कम है" } }
+    ],
+    "documents": [
+      { "en": "Permanent benchmark-disability certificate, assessment-board score, five-year Delhi residence proof, income self-declaration, Aadhaar, and bank details; confirm the latest checklist.", "hi": "स्थायी बेंचमार्क दिव्यांगता प्रमाणपत्र, आकलन बोर्ड का स्कोर, पाँच वर्ष का दिल्ली निवास प्रमाण, आय की स्व-घोषणा, आधार और बैंक विवरण; नवीनतम सूची की पुष्टि करें।" }
+    ],
+    "whereToApply": { "en": "Apply through the Delhi e-District portal or contact the Department of Social Welfare, GNCTD.", "hi": "दिल्ली ई-डिस्ट्रिक्ट पोर्टल के माध्यम से आवेदन करें या दिल्ली सरकार के समाज कल्याण विभाग से संपर्क करें।" },
+    "source_url": "https://socialwelfare.delhi.gov.in/social/financials-assistance-schemes",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "delhi-family-benefit",
+    "verified": true,
+    "coverage": { "level": "state", "states": ["Delhi"] },
+    "name": { "en": "Delhi Family Benefit Scheme", "hi": "दिल्ली परिवार लाभ योजना" },
+    "benefit": { "en": "The official Delhi page describes one-time assistance of ₹20,000 to family members of a deceased primary breadwinner aged 18–60. It also requires more than five years' Delhi residence, applicant-family income no more than ₹1 lakh per year, Aadhaar, and a qualifying Delhi bank account. Death of the breadwinner is not represented in this profile, so this is a manual-check referral, not an eligibility result.", "hi": "दिल्ली के आधिकारिक पृष्ठ पर 18–60 वर्ष की आयु में मृत मुख्य कमाने वाले सदस्य के परिवार को ₹20,000 की एकमुश्त सहायता बताई गई है। इसके लिए दिल्ली में पाँच वर्ष से अधिक निवास, आवेदक के परिवार की वार्षिक आय ₹1 लाख से अधिक न होना, आधार और पात्र दिल्ली बैंक खाता भी आवश्यक है। परिवार के मुख्य कमाने वाले की मृत्यु इस प्रोफ़ाइल में दर्ज नहीं होती, इसलिए यह केवल मैनुअल जाँच के लिए सूचना है, पात्रता का परिणाम नहीं।" },
+    "winterRelevance": "medium",
+    "urgency": "month",
+    "rules": [],
+    "documents": [
+      { "en": "Death proof, age proof, Delhi residence proof covering five years, income self-declaration, bank-account details, and a photo; verify the current list with the District Social Welfare Office.", "hi": "मृत्यु प्रमाण, आयु प्रमाण, पाँच वर्ष का दिल्ली निवास प्रमाण, आय की स्व-घोषणा, बैंक खाते का विवरण और फोटो; जिला समाज कल्याण कार्यालय से मौजूदा सूची की पुष्टि करें।" }
+    ],
+    "whereToApply": { "en": "Apply on the Delhi e-District portal or contact the concerned District Social Welfare Office.", "hi": "दिल्ली ई-डिस्ट्रिक्ट पोर्टल पर आवेदन करें या संबंधित जिला समाज कल्याण कार्यालय से संपर्क करें।" },
+    "source_url": "https://socialwelfare.delhi.gov.in/social/financials-assistance-schemes",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  },
+  {
+    "id": "delhi-night-shelter",
+    "verified": true,
+    "coverage": { "level": "state", "states": ["Delhi"] },
+    "name": { "en": "DUSIB Night Shelters and Winter Rescue", "hi": "डूसिब रैन बसेरे और शीतकालीन बचाव सेवा" },
+    "benefit": { "en": "Delhi Urban Shelter Improvement Board lists night-shelter control-room contacts, live occupancy information, and 2026–27 winter rescue teams/action-plan links. This is an emergency shelter service, not a cash scheme. Homelessness and bed availability are not captured by the profile; call before travelling.", "hi": "दिल्ली शहरी आश्रय सुधार बोर्ड रैन बसेरा नियंत्रण कक्ष के संपर्क, लाइव उपलब्धता जानकारी और 2026–27 शीतकालीन बचाव दल/कार्ययोजना के लिंक देता है। यह आपात आश्रय सेवा है, नकद योजना नहीं। बेघर होने की स्थिति और बिस्तर की उपलब्धता प्रोफ़ाइल में दर्ज नहीं होती; जाने से पहले फोन करें।" },
+    "winterRelevance": "high",
+    "urgency": "week",
+    "rules": [],
+    "documents": [
+      { "en": "No document is listed on the shelter contact page; call the control room to confirm current access and availability.", "hi": "आश्रय संपर्क पृष्ठ पर कोई दस्तावेज़ सूचीबद्ध नहीं है; प्रवेश और उपलब्धता की पुष्टि के लिए नियंत्रण कक्ष को फोन करें।" }
+    ],
+    "whereToApply": { "en": "Call the DUSIB Shelter Homes Control Room on 14461 or 011-2337-8789 / 011-2337-0560, or use the Rain Basera app.", "hi": "डूसिब रैन बसेरा नियंत्रण कक्ष को 14461 या 011-2337-8789 / 011-2337-0560 पर फोन करें, या रैन बसेरा ऐप का उपयोग करें।" },
+    "source_url": "https://delhishelterboard.in/main/?page_id=3346",
+    "last_verified": "2026-12-18",
+    "estimatedAnnualValueINR": 0
+  }
+]
