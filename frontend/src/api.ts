@@ -292,7 +292,7 @@ export async function speak(text: string, lang: Language): Promise<SpeakResponse
     if (text.trim().length === 0 || text.length > 300) {
       throw new Error('Please enter text of 1–300 characters.')
     }
-    return { audioBase64: '', mime: 'audio/mpeg' }
+    throw new Error('Audio playback is unavailable in mock mode. Connect the API to use speech.')
   }
   return call({ action: 'speak', text, lang }, isSpeakResponse)
 }
