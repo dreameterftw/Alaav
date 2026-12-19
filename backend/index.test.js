@@ -68,8 +68,39 @@ test('explain action explains server-evaluated ineligibility without Bedrock', a
     const body = JSON.parse(result.body);
 
     assert.equal(result.statusCode, 200);
-    assert.match(body.explanation, /Age 60 or above/);
+    assert.match(body.explanation, /You do not appear to meet the condition: Age 60 or above\./);
     assert.ok((body.explanation.match(/[.!?।](?:\s|$)/g) || []).length <= 2);
+  } finally {
+    if (previousModelId === undefined) delete process.env.MODEL_ID;
+    else process.env.MODEL_ID = previousModelId;
+    if (previousBedrockRegion === undefined) delete process.env.BEDROCK_REGION;
+    else process.env.BEDROCK_REGION = previousBedrockRegion;
+  }
+});
+
+test('explain fallback describes matching conditions naturally in English and Hindi', async () => {
+  const previousModelId = process.env.MODEL_ID;
+  const previousBedrockRegion = process.env.BEDROCK_REGION;
+  process.env.MODEL_ID = '';
+  process.env.BEDROCK_REGION = '';
+  try {
+    const english = await handler(post({
+      action: 'explain',
+      profile: { age: 70, state: 'Delhi' },
+      schemeId: 'nsap-old-age',
+      lang: 'en',
+    }));
+    const hindi = await handler(post({
+      action: 'explain',
+      profile: { age: 70, state: 'Delhi' },
+      schemeId: 'nsap-old-age',
+      lang: 'hi',
+    }));
+
+    assert.equal(JSON.parse(english.body).explanation,
+      'You appear to meet the condition: Age 60 or above. Please confirm at the office.');
+    assert.equal(JSON.parse(hindi.body).explanation,
+      'आपकी दी जानकारी इस शर्त से मेल खाती है: आयु 60 वर्ष या अधिक। कार्यालय में पात्रता की पुष्टि करें।');
   } finally {
     if (previousModelId === undefined) delete process.env.MODEL_ID;
     else process.env.MODEL_ID = previousModelId;

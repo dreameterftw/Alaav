@@ -254,7 +254,8 @@ function AppLayout() {
 
       <footer className="site-footer">
         <span>{t('home.weatherAttribution')}</span>
-        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        <p>{t('results.disclaimer')}</p>
       </footer>
 
       <BottomNavigation />

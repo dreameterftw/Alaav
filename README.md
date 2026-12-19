@@ -2,6 +2,17 @@
 
 Alaav is a free, privacy-first guide to indicative welfare-scheme eligibility and winter support.
 
+## AI tools used
+
+- Claude (Anthropic) was used for ideation, planning, architecture and prompts.
+- My IDE coding agent was used for implementation.
+
+I reviewed and tested the code. The scheme data was researched against official government sources and verified on 2026-12-18.
+
+## Business model
+
+Alaav is free for citizens. Potential paid pilot models are per-household screening fees for CSR teams and NGOs, subscriptions for field workers through helper mode, and dashboards for state or municipal teams using aggregated, consented data. These revenue models and prices are untested hypotheses to be validated in pilots.
+
 ## Local setup
 
 - Node.js 20 or newer
@@ -30,7 +41,11 @@ Each record is either national or limited to an explicit list of states. Ranking
 
 ## Lambda API deployment
 
-The root `template.yaml` deploys a public Lambda Function URL with the `nodejs22.x` runtime. The handler rejects requests over 8 KB, caps extraction text at 600 characters and voice text at 300 characters, and never logs request contents. The Function URL is public; budget alerts are not a hard spending limit.
+The root `template.yaml` deploys a public Lambda Function URL with the `nodejs22.x` runtime. Lambda is working in the deployed demo. The handler rejects requests over 8 KB, caps extraction text at 600 characters and voice text at 300 characters, and never logs request contents. The Function URL is public; budget alerts are not a hard spending limit.
+
+Amazon Polly is working for voice playback in the deployed demo. The frontend falls back to browser speech synthesis when a matching voice is available.
+
+Amazon Bedrock is integrated for free-text profile extraction and AI-generated explanations. Live Bedrock model output has not been confirmed in this repository, so it is currently accurate to describe Bedrock as integrated with a template fallback. Free-text extraction and AI explanations remain in progress until real model output is confirmed; when Bedrock is unavailable or returns no usable result, the app uses server-side evaluation and natural-language templates instead.
 
 Before deploying, complete the AWS console checks above and note:
 
@@ -49,4 +64,4 @@ Provide the values for `ModelId`, `BedrockRegion`, `PollyRegion` (optional), `Vo
 
 For a local no-AWS evaluation check, run `npm run local` from `backend`. The Function URL's current CORS origin is `*` for development; tighten it to the deployed frontend origin before public use.
 
-The frontend includes the guided intake, results, scheme details, My Plan, a print-ready Winter Kit, and read-only Winter Circle links. It also provides a local cold-weather heuristic, daily warmth tips, and a public How We Decide catalog. Plan progress is saved locally; Circle links encode only scheme IDs and statuses. The PWA caches the static app shell only, not profile-bearing API requests or third-party weather responses. In mock mode, scheme lookup uses canned demo data and speech playback reports that it needs the deployed API. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.
+The frontend includes the guided intake, results, scheme details, My Plan, a print-ready Winter Kit, and read-only Winter Circle links. It also provides a local cold-weather heuristic, daily warmth tips, and a public How We Decide catalog. Plan progress is saved locally; Circle links encode only scheme IDs and statuses. The PWA caches the static app shell only, not profile-bearing API requests or third-party weather responses. Speech playback tries the configured Polly API first, then uses the browser's built-in speech synthesis as a fallback when a matching voice is available; that fallback is a browser feature, not an AWS service. Run `npx tsc -b` and `npm run build` from `frontend` to type-check and build the app.

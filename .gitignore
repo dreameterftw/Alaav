@@ -1,6 +1,11 @@
 node_modules
-.aws-sam
-.env*
-!.env.example
 dist
+.env
+.env.*
+!.env.example
+.aws-sam
+*.zip
+body.json
+speak.json
+*.mp3
 

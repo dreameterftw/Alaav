@@ -180,25 +180,37 @@ function templateExplanation(scheme, result, lang) {
 
   if (lang === 'hi') {
     const details = [
-      passed.length ? `आपकी दी जानकारी में ${passed.join(', ')} मेल खाता है` : '',
-      failed.length ? `${failed.join(', ')} अभी पूरा नहीं है` : '',
-      unknown.length ? `${unknown.join(', ')} की जानकारी नहीं मिली` : '',
+      passed.length
+        ? `आपकी दी जानकारी ${passed.length === 1 ? 'इस शर्त' : 'इन शर्तों'} से मेल खाती है: ${passed.join(', ')}`
+        : '',
+      failed.length
+        ? `आपकी दी जानकारी ${failed.length === 1 ? 'इस शर्त' : 'इन शर्तों'} से मेल नहीं खाती: ${failed.join(', ')}`
+        : '',
+      unknown.length
+        ? `${unknown.length === 1 ? 'इस शर्त' : 'इन शर्तों'} की पुष्टि नहीं हो सकी: ${unknown.join(', ')}`
+        : '',
     ].filter(Boolean);
     const first = details.length
-      ? `${schemeName}: ${details.join('; ')}।`
+      ? `${details.join('; ')}।`
       : `${schemeName} के लिए दी गई जानकारी से पात्रता तय नहीं हो सकी।`;
-    return `${first} अंतिम पात्रता की पुष्टि संबंधित सरकारी कार्यालय से करें।`;
+    return `${first} कार्यालय में पात्रता की पुष्टि करें।`;
   }
 
   const details = [
-    passed.length ? `${passed.join(', ')} match the details you shared` : '',
-    failed.length ? `${failed.join(', ')} do not currently match` : '',
-    unknown.length ? `we do not know whether ${unknown.join(', ')} apply` : '',
+    passed.length
+      ? `You appear to meet ${passed.length === 1 ? 'the condition' : 'these conditions'}: ${passed.join(', ')}`
+      : '',
+    failed.length
+      ? `You do not appear to meet ${failed.length === 1 ? 'the condition' : 'these conditions'}: ${failed.join(', ')}`
+      : '',
+    unknown.length
+      ? `We could not confirm ${unknown.length === 1 ? 'the condition' : 'these conditions'}: ${unknown.join(', ')}`
+      : '',
   ].filter(Boolean);
   const first = details.length
-    ? `${schemeName}: ${details.join('; ')}.`
+    ? `${details.join('; ')}.`
     : `There is not enough profile information to assess ${schemeName}.`;
-  return `${first} Please confirm full eligibility with the relevant government office.`;
+  return `${first} Please confirm at the office.`;
 }
 
 function limitSentences(text, maxSentences = 2) {

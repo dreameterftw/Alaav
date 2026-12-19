@@ -123,7 +123,7 @@ export default function HowWeDecidePage() {
               <div>
                 <dt>{t('how.source')}</dt>
                 <dd>
-                  <a href={scheme.source_url} target="_blank" rel="noreferrer">
+                  <a href={scheme.source_url} target="_blank" rel="noopener noreferrer">
                     {t('how.openSource')}
                   </a>
                 </dd>

@@ -16,5 +16,9 @@ jobs:
         working-directory: frontend
       - run: npx tsc -b && npm run build
         working-directory: frontend
-      - run: npm ci && npm test
+      - run: npm ci
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - run: node validate.js --strict
         working-directory: backend

@@ -106,7 +106,7 @@ function ColdBanner({ minTemp }: { minTemp: number | null }) {
         <p>{t('home.coldTip')}</p>
         <p className="weather-caveat">{t('home.coldUnofficial')}</p>
         <p className="weather-caveat">
-          <a href="https://mausam.imd.gov.in/" target="_blank" rel="noreferrer">
+          <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener noreferrer">
             {t('home.officialWarning')}
           </a>
         </p>
@@ -139,7 +139,7 @@ function WarmthTip() {
         tip,
         language,
         () => setAudioState('idle'),
-        () => setAudioState('idle'),
+        () => setAudioState('error'),
       )
       setAudioState(started ? 'playing' : 'idle')
     } catch {
